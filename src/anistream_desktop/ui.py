@@ -22,13 +22,22 @@ from .player_detection import (
 from .proxy import LocalStreamProxy
 
 
-COLOR_SURFACE = "#f7f3eb"
-COLOR_PANEL = "#fffaf0"
-COLOR_LIST_BG = "#f2ede4"
-COLOR_TEXT = "#241f18"
-COLOR_MUTED = "#756d62"
-COLOR_ACCENT = "#d97841"
-COLOR_ACCENT_HOVER = "#bc6532"
+COLOR_SURFACE = "#e8eef5"
+COLOR_PANEL = "#ffffff"
+COLOR_PANEL_ALT = "#f1f6fb"
+COLOR_LIST_BG = "#f8fbff"
+COLOR_FIELD = "#ffffff"
+COLOR_CONTROL_BG = "#d8e2ec"
+COLOR_STATUS_BAR = "#e6eef7"
+COLOR_BORDER = "#96a8bb"
+COLOR_TEXT = "#0f172a"
+COLOR_MUTED = "#475569"
+COLOR_PRIMARY = "#0b5fff"
+COLOR_PRIMARY_HOVER = "#084ccf"
+COLOR_SECONDARY = "#0f766e"
+COLOR_SECONDARY_HOVER = "#115e59"
+COLOR_NEUTRAL_BUTTON = "#334155"
+COLOR_NEUTRAL_BUTTON_HOVER = "#1e293b"
 
 QUALITY_OPTIONS = ["Best", "1080", "720", "480", "360"]
 
@@ -181,9 +190,13 @@ class AniStreamApp(ctk.CTk):
             values=["No players found"],
             command=self.on_player_selected,
             width=250,
-            fg_color=COLOR_ACCENT,
-            button_color=COLOR_ACCENT,
-            button_hover_color=COLOR_ACCENT_HOVER,
+            fg_color=COLOR_PRIMARY,
+            button_color=COLOR_PRIMARY,
+            button_hover_color=COLOR_PRIMARY_HOVER,
+            text_color="#ffffff",
+            dropdown_fg_color=COLOR_PANEL,
+            dropdown_hover_color=COLOR_PANEL_ALT,
+            dropdown_text_color=COLOR_TEXT,
         )
         self.player_menu.grid(row=3, column=0, sticky="ew", padx=22, pady=(8, 8))
 
@@ -192,11 +205,11 @@ class AniStreamApp(ctk.CTk):
             text="Browse Player...",
             command=self.browse_player,
             width=250,
-            fg_color="transparent",
+            fg_color=COLOR_PANEL_ALT,
             border_width=1,
-            border_color=COLOR_ACCENT,
-            text_color=COLOR_ACCENT,
-            hover_color="#f8e3d8",
+            border_color=COLOR_BORDER,
+            text_color=COLOR_TEXT,
+            hover_color="#dce8f5",
         )
         browse_player.grid(row=4, column=0, sticky="ew", padx=22, pady=(0, 6))
 
@@ -234,6 +247,12 @@ class AniStreamApp(ctk.CTk):
             controls_frame,
             values=["Sub", "Dub"],
             command=self.on_language_changed,
+            fg_color=COLOR_CONTROL_BG,
+            selected_color=COLOR_PRIMARY,
+            selected_hover_color=COLOR_PRIMARY_HOVER,
+            unselected_color=COLOR_CONTROL_BG,
+            unselected_hover_color="#c7d3df",
+            text_color=COLOR_TEXT,
         )
         self.language_segment.grid(row=1, column=0, sticky="ew", pady=(6, 14))
         self.language_segment.set(self.settings.preferred_language.capitalize())
@@ -251,6 +270,13 @@ class AniStreamApp(ctk.CTk):
             values=QUALITY_OPTIONS,
             variable=self.quality_var,
             command=lambda _: self.save_settings(),
+            fg_color=COLOR_PRIMARY,
+            button_color=COLOR_PRIMARY,
+            button_hover_color=COLOR_PRIMARY_HOVER,
+            text_color="#ffffff",
+            dropdown_fg_color=COLOR_PANEL,
+            dropdown_hover_color=COLOR_PANEL_ALT,
+            dropdown_text_color=COLOR_TEXT,
         )
         self.quality_menu.grid(row=3, column=0, sticky="ew", pady=(6, 14))
 
@@ -266,11 +292,11 @@ class AniStreamApp(ctk.CTk):
             controls_frame,
             text="Choose Download Folder",
             command=self.browse_download_dir,
-            fg_color="transparent",
+            fg_color=COLOR_PANEL_ALT,
             border_width=1,
-            border_color="#c8bfb1",
+            border_color=COLOR_BORDER,
             text_color=COLOR_TEXT,
-            hover_color="#efe5d5",
+            hover_color="#dce8f5",
         )
         self.download_dir_button.grid(row=5, column=0, sticky="ew", pady=(6, 8))
 
@@ -293,8 +319,9 @@ class AniStreamApp(ctk.CTk):
             text="Play Selected Episode",
             command=self.play_selected_episode,
             height=42,
-            fg_color=COLOR_ACCENT,
-            hover_color=COLOR_ACCENT_HOVER,
+            fg_color=COLOR_PRIMARY,
+            hover_color=COLOR_PRIMARY_HOVER,
+            text_color="#ffffff",
         )
         self.play_button.grid(row=0, column=0, sticky="ew", pady=(0, 10))
 
@@ -303,6 +330,9 @@ class AniStreamApp(ctk.CTk):
             text="Download Selected",
             command=self.download_selected_episodes,
             height=40,
+            fg_color=COLOR_SECONDARY,
+            hover_color=COLOR_SECONDARY_HOVER,
+            text_color="#ffffff",
         )
         self.download_selected_button.grid(row=1, column=0, sticky="ew", pady=(0, 10))
 
@@ -311,8 +341,9 @@ class AniStreamApp(ctk.CTk):
             text="Download All Episodes",
             command=self.download_all_episodes,
             height=40,
-            fg_color="#66717e",
-            hover_color="#56606b",
+            fg_color=COLOR_NEUTRAL_BUTTON,
+            hover_color=COLOR_NEUTRAL_BUTTON_HOVER,
+            text_color="#ffffff",
         )
         self.download_all_button.grid(row=2, column=0, sticky="ew")
 
@@ -331,6 +362,10 @@ class AniStreamApp(ctk.CTk):
             placeholder_text="Search for an anime title...",
             height=42,
             font=("Segoe UI", 14),
+            fg_color=COLOR_FIELD,
+            border_color=COLOR_BORDER,
+            text_color=COLOR_TEXT,
+            placeholder_text_color=COLOR_MUTED,
         )
         self.query_entry.grid(row=0, column=0, sticky="ew", padx=(0, 12))
         self.query_entry.bind("<Return>", lambda _event: self.perform_search())
@@ -340,8 +375,9 @@ class AniStreamApp(ctk.CTk):
             text="Search",
             height=42,
             command=self.perform_search,
-            fg_color=COLOR_ACCENT,
-            hover_color=COLOR_ACCENT_HOVER,
+            fg_color=COLOR_PRIMARY,
+            hover_color=COLOR_PRIMARY_HOVER,
+            text_color="#ffffff",
         )
         self.search_button.grid(row=0, column=1)
 
@@ -361,7 +397,13 @@ class AniStreamApp(ctk.CTk):
         )
         self.episodes_header.grid(row=1, column=1, sticky="nw", padx=12, pady=(6, 8))
 
-        self.results_container = ctk.CTkFrame(self.main_panel, fg_color="transparent")
+        self.results_container = ctk.CTkFrame(
+            self.main_panel,
+            fg_color=COLOR_LIST_BG,
+            corner_radius=18,
+            border_width=1,
+            border_color=COLOR_BORDER,
+        )
         self.results_container.grid(row=2, column=0, sticky="nsew", padx=(24, 12), pady=(0, 14))
         self.results_container.grid_rowconfigure(0, weight=1)
         self.results_container.grid_columnconfigure(0, weight=1)
@@ -370,22 +412,30 @@ class AniStreamApp(ctk.CTk):
             self.results_container,
             bg=COLOR_LIST_BG,
             fg=COLOR_TEXT,
-            selectbackground=COLOR_ACCENT,
+            selectbackground=COLOR_PRIMARY,
             selectforeground="#ffffff",
             borderwidth=0,
-            highlightthickness=0,
+            highlightbackground=COLOR_BORDER,
+            highlightcolor=COLOR_PRIMARY,
+            highlightthickness=1,
             activestyle="none",
             exportselection=False,
             font=("Segoe UI", 11),
         )
-        self.results_list.grid(row=0, column=0, sticky="nsew")
+        self.results_list.grid(row=0, column=0, sticky="nsew", padx=(1, 0), pady=1)
         self.results_list.bind("<<ListboxSelect>>", self.on_search_result_selected)
 
         results_scroll = ttk.Scrollbar(self.results_container, orient="vertical", command=self.results_list.yview)
-        results_scroll.grid(row=0, column=1, sticky="ns")
+        results_scroll.grid(row=0, column=1, sticky="ns", pady=1, padx=(0, 1))
         self.results_list.configure(yscrollcommand=results_scroll.set)
 
-        self.episodes_container = ctk.CTkFrame(self.main_panel, fg_color="transparent")
+        self.episodes_container = ctk.CTkFrame(
+            self.main_panel,
+            fg_color=COLOR_LIST_BG,
+            corner_radius=18,
+            border_width=1,
+            border_color=COLOR_BORDER,
+        )
         self.episodes_container.grid(row=2, column=1, sticky="nsew", padx=(12, 24), pady=(0, 14))
         self.episodes_container.grid_rowconfigure(0, weight=1)
         self.episodes_container.grid_columnconfigure(0, weight=1)
@@ -394,23 +444,31 @@ class AniStreamApp(ctk.CTk):
             self.episodes_container,
             bg=COLOR_LIST_BG,
             fg=COLOR_TEXT,
-            selectbackground=COLOR_ACCENT,
+            selectbackground=COLOR_PRIMARY,
             selectforeground="#ffffff",
             borderwidth=0,
-            highlightthickness=0,
+            highlightbackground=COLOR_BORDER,
+            highlightcolor=COLOR_PRIMARY,
+            highlightthickness=1,
             activestyle="none",
             exportselection=False,
             selectmode=tk.EXTENDED,
             font=("Segoe UI", 11),
         )
-        self.episodes_list.grid(row=0, column=0, sticky="nsew")
+        self.episodes_list.grid(row=0, column=0, sticky="nsew", padx=(1, 0), pady=1)
         self.episodes_list.bind("<Double-Button-1>", lambda _event: self.play_selected_episode())
 
         episodes_scroll = ttk.Scrollbar(self.episodes_container, orient="vertical", command=self.episodes_list.yview)
-        episodes_scroll.grid(row=0, column=1, sticky="ns")
+        episodes_scroll.grid(row=0, column=1, sticky="ns", pady=1, padx=(0, 1))
         self.episodes_list.configure(yscrollcommand=episodes_scroll.set)
 
-        status_bar = ctk.CTkFrame(self.main_panel, fg_color="#f1ebde", corner_radius=16)
+        status_bar = ctk.CTkFrame(
+            self.main_panel,
+            fg_color=COLOR_STATUS_BAR,
+            corner_radius=16,
+            border_width=1,
+            border_color=COLOR_BORDER,
+        )
         status_bar.grid(row=3, column=0, columnspan=2, sticky="ew", padx=24, pady=(0, 22))
 
         self.status_label = ctk.CTkLabel(

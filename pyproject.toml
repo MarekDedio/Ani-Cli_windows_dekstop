@@ -4,7 +4,7 @@ build-backend = "setuptools.build_meta"
 
 [project]
 name = "anistream-desktop"
-version = "0.1.0"
+version = "0.1.1"
 description = "A Windows-first desktop app for searching anime, streaming it in your own player, and downloading episodes."
 readme = "README.md"
 requires-python = ">=3.11"
