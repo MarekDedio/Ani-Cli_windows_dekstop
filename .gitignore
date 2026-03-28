@@ -1,0 +1,14 @@
+__pycache__/
+.pytest_cache/
+.venv/
+build/
+dist/
+vendor/
+extracted/
+tools/
+*.pyc
+*.pyo
+*.pyd
+*.spec
+*.egg-info/
+Ani-CLI Modern.exe
